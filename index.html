@@ -61,9 +61,25 @@ function setLanguage() {
 }
 
 function say(message) {
-  let voice = new SpeechSynthesisUtterance(message);
-  voice.lang = language;
-  speechSynthesis.speak(voice);
+  const speech = new SpeechSynthesisUtterance(message);
+  const voices = speechSynthesis.getVoices();
+
+  const preferred = voices.find(v =>
+    v.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase()) &&
+    /male|david|mark|daniel/i.test(v.name)
+  );
+
+  if (preferred) {
+    speech.voice = preferred;
+  }
+
+  speech.lang = language;
+  speech.pitch = 0.85;
+  speech.rate = 0.9;
+  speech.volume = 1;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
 }
 
 function listen() {
