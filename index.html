@@ -50,6 +50,13 @@ button {
 <p id="status">Your assistant is ready.</p>
 <button onclick="listen()">🎙 SPEAK</button>
 <button onclick="setLanguage()">ENGLISH / తెలుగు</button>
+<p>JARVIS VOICE SETTINGS</p>
+
+<select id="voiceSelect" onchange="chooseVoice()">
+  <option value="">Loading available voices...</option>
+</select>
+
+<button onclick="testVoice()">TEST JARVIS VOICE</button>
 
 <script>
 let language = "en-IN";
@@ -60,26 +67,51 @@ function setLanguage() {
     language === "en-IN" ? "English selected" : "తెలుగు ఎంచుకున్నారు";
 }
 
+let selectedVoice = null;
+
+function loadVoices() {
+    const voices = speechSynthesis.getVoices();
+    const select = document.getElementById("voiceSelect");
+
+    select.innerHTML = "";
+
+    voices.forEach((voice, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = voice.name + " (" + voice.lang + ")";
+        select.appendChild(option);
+    });
+
+    if (voices.length > 0) {
+        selectedVoice = voices[0];
+    }
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+
+function chooseVoice() {
+    const voices = speechSynthesis.getVoices();
+    const index = document.getElementById("voiceSelect").value;
+    selectedVoice = voices[index];
+}
+
 function say(message) {
-  const speech = new SpeechSynthesisUtterance(message);
-  const voices = speechSynthesis.getVoices();
+    const speech = new SpeechSynthesisUtterance(message);
 
-  const preferred = voices.find(v =>
-    v.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase()) &&
-    /male|david|mark|daniel/i.test(v.name)
-  );
+    if (selectedVoice) {
+        speech.voice = selectedVoice;
+    }
 
-  if (preferred) {
-    speech.voice = preferred;
-  }
+    speech.pitch = 0.85;
+    speech.rate = 0.9;
+    speech.volume = 1;
 
-  speech.lang = language;
-  speech.pitch = 0.85;
-  speech.rate = 0.9;
-  speech.volume = 1;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+}
 
-  speechSynthesis.cancel();
-  speechSynthesis.speak(speech);
+function testVoice() {
+    say("Good day. I am JARVIS. How may I assist you?");
 }
 
 function listen() {
