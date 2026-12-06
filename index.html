@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project JARVIS</title>
+<style>
+body {
+  background: #050b18;
+  color: #45d9ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px 15px;
+}
+h1 {
+  font-size: 38px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 18px #00aaff;
+}
+.circle {
+  width: 190px;
+  height: 190px;
+  border: 3px solid #35cfff;
+  border-radius: 50%;
+  margin: 45px auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px #008cff;
+  font-size: 65px;
+}
+button {
+  background: #073b60;
+  color: white;
+  border: 1px solid #35cfff;
+  padding: 15px 25px;
+  border-radius: 25px;
+  font-size: 17px;
+  margin: 8px;
+}
+#status { color: white; margin-top: 25px; }
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+<div class="circle">◉</div>
+<h2>Good day. I am JARVIS.</h2>
+<p id="status">Your assistant is ready.</p>
+<button onclick="listen()">🎙 SPEAK</button>
+<button onclick="setLanguage()">ENGLISH / తెలుగు</button>
+
+<script>
+let language = "en-IN";
+
+function setLanguage() {
+  language = language === "en-IN" ? "te-IN" : "en-IN";
+  document.getElementById("status").textContent =
+    language === "en-IN" ? "English selected" : "తెలుగు ఎంచుకున్నారు";
+}
+
+function say(message) {
+  let voice = new SpeechSynthesisUtterance(message);
+  voice.lang = language;
+  speechSynthesis.speak(voice);
+}
+
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById("status").textContent =
+      "Speech recognition is not supported in this browser.";
+    return;
+  }
+
+  let recognition = new SpeechRecognition();
+  recognition.lang = language;
+  recognition.onstart = () => {
+    document.getElementById("status").textContent = "Listening...";
+  };
+  recognition.onresult = (event) => {
+    let command = event.results[0][0].transcript.toLowerCase();
+    document.getElementById("status").textContent = "You said: " + command;
+
+    if (command.includes("hello") || command.includes("నమస్కారం")) {
+      say("Hello. How may I assist you?");
+    } else {
+      say("I heard you. This command is not programmed yet.");
+    }
+  };
+  recognition.onerror = () => {
+    document.getElementById("status").textContent = "Please try again.";
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
