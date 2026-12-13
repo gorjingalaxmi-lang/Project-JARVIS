@@ -134,10 +134,23 @@ function listen() {
     document.getElementById("status").textContent = "You said: " + command;
 
     if (command.includes("hello") || command.includes("నమస్కారం")) {
-      say("Hello. How may I assist you?");
-    } else {
-      say("I heard you. This command is not programmed yet.");
-    }
+    say("Hello. How may I assist you?");
+
+} else if (command.includes("who are you") || command.includes("మీరు ఎవరు")) {
+    say("I am JARVIS, your personal voice assistant.");
+
+} else if (command.includes("what time") || command.includes("సమయం ఎంత")) {
+    say("The time is " + new Date().toLocaleTimeString());
+
+} else if (command.includes("what date") || command.includes("తేదీ ఏమిటి")) {
+    say("Today's date is " + new Date().toLocaleDateString());
+
+} else if (command.includes("help") || command.includes("సహాయం")) {
+    say("You can ask me who I am, the time, or today's date.");
+
+} else {
+    say("I heard you. Please try another command.");
+}
   };
   recognition.onerror = () => {
     document.getElementById("status").textContent = "Please try again.";
