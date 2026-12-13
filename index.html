@@ -129,36 +129,54 @@ function listen() {
     document.getElementById("status").textContent = "Listening...";
   };
   recognition.onresult = (event) => {
-    let command = event.results[0][0].transcript.toLowerCase();
-    document.getElementById("status").textContent = "You said: " + command;
+let command = event.results[0][0].transcript.toLowerCase();
 
-    if (command.includes("hello") || command.includes("నమస్కారం")) {
-    say("Hello. How may I assist you?");
+document.getElementById("status").textContent = "You said: " + command;
+
+if (command.includes("hello") || command.includes("నమస్కారం")) {
+    if (language === "te-IN") {
+        say("నమస్కారం. నేను మీకు ఎలా సహాయం చేయగలను?");
+    } else {
+        say("Hello. How may I assist you?");
+    }
 
 } else if (command.includes("who are you") || command.includes("మీరు ఎవరు")) {
-    say("I am JARVIS, your personal voice assistant.");
-
-} else if (command.includes("what time") || command.includes("సమయం ఎంత")) {
-    say("The time is " + new Date().toLocaleTimeString());
-
-} else if (
-    command.includes("date") ||
-    command.includes("today") ||
-    command.includes("తేదీ") ||
-    command.includes("ఈరోజు")
-) {
     if (language === "te-IN") {
-    say("ఈరోజు తేదీ " + new Date().toLocaleDateString("te-IN"));
-} else {
-    say("Today's date is " + new Date().toLocaleDateString("en-IN"));
-}
+        say("నేను జార్విస్, మీ వ్యక్తిగత వాయిస్ సహాయకుడిని.");
+    } else {
+        say("I am JARVIS, your personal voice assistant.");
+    }
+
+} else if (command.includes("what time") || command.includes("time") || command.includes("సమయం")) {
+    if (language === "te-IN") {
+        say("ఇప్పుడు సమయం " + new Date().toLocaleTimeString("te-IN"));
+    } else {
+        say("The time is " + new Date().toLocaleTimeString("en-IN"));
+    }
+
+} else if (command.includes("date") || command.includes("today") || command.includes("తేదీ") || command.includes("ఈరోజు")) {
+    if (language === "te-IN") {
+        say("ఈరోజు తేదీ " + new Date().toLocaleDateString("te-IN"));
+    } else {
+        say("Today's date is " + new Date().toLocaleDateString("en-IN"));
+    }
 
 } else if (command.includes("help") || command.includes("సహాయం")) {
-    say("You can ask me who I am, the time, or today's date.");
+    if (language === "te-IN") {
+        say("మీరు నా గురించి, సమయం లేదా ఈరోజు తేదీ గురించి అడగవచ్చు.");
+    } else {
+        say("You can ask me who I am, the time, or today's date.");
+    }
 
 } else {
-    say("I heard you. Please try another command.");
+    if (language === "te-IN") {
+        say("క్షమించండి, ఆ ఆదేశం నాకు అర్థం కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.");
+    } else {
+        say("I heard you. Please try another command.");
+    }
 }
+
+    
   };
   recognition.onerror = () => {
     document.getElementById("status").textContent = "Please try again.";
