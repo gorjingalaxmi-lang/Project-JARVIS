@@ -100,7 +100,10 @@ function chooseVoice() {
 function say(message) {
     const speech = new SpeechSynthesisUtterance(message);
 
-    if (selectedVoice) {
+    speech.lang = language;
+
+    if (selectedVoice &&
+        selectedVoice.lang.toLowerCase().startsWith(language.slice(0, 2))) {
         speech.voice = selectedVoice;
     }
 
