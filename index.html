@@ -142,7 +142,14 @@ function listen() {
 } else if (command.includes("what time") || command.includes("సమయం ఎంత")) {
     say("The time is " + new Date().toLocaleTimeString());
 
-} else if (command.includes("what date") || command.includes("తేదీ ఏమిటి")) {
+} else if (
+    command.includes("what date") ||
+    command.includes("today's date") ||
+    command.includes("todays date") ||
+    command.includes("date today") ||
+    command.includes("తేదీ ఏమిటి")
+) {
+    say("Today's date is " + new Date().toLocaleDateString());
     say("Today's date is " + new Date().toLocaleDateString());
 
 } else if (command.includes("help") || command.includes("సహాయం")) {
