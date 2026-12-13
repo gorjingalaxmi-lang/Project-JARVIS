@@ -153,7 +153,11 @@ function listen() {
     command.includes("తేదీ") ||
     command.includes("ఈరోజు")
 ) {
+    if (language === "te-IN") {
+    say("ఈరోజు తేదీ " + new Date().toLocaleDateString("te-IN"));
+} else {
     say("Today's date is " + new Date().toLocaleDateString("en-IN"));
+}
 
 } else if (command.includes("help") || command.includes("సహాయం")) {
     say("You can ask me who I am, the time, or today's date.");
