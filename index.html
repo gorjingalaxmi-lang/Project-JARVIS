@@ -62,12 +62,14 @@ button {
 let language = "en-IN";
 
 function setLanguage() {
-  language = language === "en-IN" ? "te-IN" : "en-IN";
-  document.getElementById("status").textContent =
-    language === "en-IN" ? "English selected" : "తెలుగు ఎంచుకున్నారు";
+    if (language === "en-IN") {
+        language = "te-IN";
+        document.getElementById("status").textContent = "తెలుగు ఎంచుకున్నారు";
+    } else {
+        language = "en-IN";
+        document.getElementById("status").textContent = "English selected";
+    }
 }
-
-let selectedVoice = null;
 
 function loadVoices() {
     const voices = speechSynthesis.getVoices();
@@ -148,7 +150,7 @@ function listen() {
     command.includes("తేదీ") ||
     command.includes("ఈరోజు")
 ) {
-    say("Today's date is " + new Date().toLocaleDateString());
+    say("Today's date is " + new Date().toLocaleDateString("en-IN"));
 
 } else if (command.includes("help") || command.includes("సహాయం")) {
     say("You can ask me who I am, the time, or today's date.");
