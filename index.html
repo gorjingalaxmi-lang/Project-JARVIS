@@ -143,13 +143,11 @@ function listen() {
     say("The time is " + new Date().toLocaleTimeString());
 
 } else if (
-    command.includes("what date") ||
-    command.includes("today's date") ||
-    command.includes("todays date") ||
-    command.includes("date today") ||
-    command.includes("తేదీ ఏమిటి")
+    command.includes("date") ||
+    command.includes("today") ||
+    command.includes("తేదీ") ||
+    command.includes("ఈరోజు")
 ) {
-    say("Today's date is " + new Date().toLocaleDateString());
     say("Today's date is " + new Date().toLocaleDateString());
 
 } else if (command.includes("help") || command.includes("సహాయం")) {
